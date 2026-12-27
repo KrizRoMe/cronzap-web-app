@@ -19,10 +19,11 @@ Source of truth for the product: the mobile app in `../cronzap-mobile-app` and i
 
 - T1 (S1-S7, S9) Scaffold the Astro static site, identity, the seven sections, SEO/OG/favicon, checks — writer — done
 - T2 (S8) GitHub Actions workflow for GitHub Pages and base path/asset config — writer — done
-- T3 (S8) Create the private repo, push, enable Pages, verify public URL — parent — commit: pending
+- T3 (S8) Create the private repo, push, enable Pages, verify public URL — parent — done (1331895, run 52178533391 success)
 
 ## Log
 
 - L1 User request (verbatim, section 2-4): "Crea un proyecto independiente en: ./Personal/cronzap-web-app Será la página oficial de Cronzap. [...] Comprueba que mi plan permita utilizar GitHub Pages con repositorios privados. Si existe alguna restricción, comunícame el problema y no cambies la visibilidad del repositorio por tu cuenta."
 - L2 Decision: Astro (static HTML, zero JS by default, first-class GitHub Pages support) + Tailwind CSS v4 to mirror the mobile app's Tailwind tokens (`src/global.css`). The user's earlier landing used Vite+React SPA; a static generator is better for SEO and weight.
 - L3 Copy language: Spanish (same as the mobile app).
+- L4 GitHub Free plan rejected Pages on a private repo (HTTP 422); the user chose to make the repo public. Live at https://krizrome.github.io/cronzap-web-app/.
