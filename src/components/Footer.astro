@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets'
+import icon from '../assets/icon.png'
+import { nav, site } from '../config/site'
+
+const year = new Date().getFullYear()
+---
+
+<footer id="pie" class="border-t border-border bg-card">
+  <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-14">
+    <div class="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
+      <div class="max-w-sm">
+        <a href="#inicio" class="inline-flex items-center gap-2.5 rounded-md text-foreground">
+          <Image src={icon} alt="" width={30} height={30} class="size-8 rounded-[10px]" />
+          <span class="text-base font-bold tracking-tight">{site.name}</span>
+        </a>
+        <p class="mt-3 leading-7 text-muted-foreground">
+          Programa y automatiza el envío de mensajes de WhatsApp desde tu propio número.
+        </p>
+      </div>
+
+      <nav aria-label="Secciones del pie">
+        <ul class="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-1">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {site.name}</p>
+      <p>Cronzap no está afiliado a WhatsApp LLC.</p>
+    </div>
+  </div>
+</footer>

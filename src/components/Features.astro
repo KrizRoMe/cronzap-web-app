@@ -1,0 +1,21 @@
+---
+import { features } from '../config/site'
+import Section from './Section.astro'
+---
+
+<Section
+  id="caracteristicas"
+  title="Lo que hace Cronzap por ti"
+  lead="Cada punto sale del código de la app, no de una promesa."
+>
+  <ul class="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+    {
+      features.map((feature) => (
+        <li class="border-t border-border pt-5">
+          <h3 class="text-lg font-semibold tracking-tight text-foreground">{feature.title}</h3>
+          <p class="mt-2 max-w-[52ch] leading-7 text-muted-foreground">{feature.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

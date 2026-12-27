@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Cronzap</title>
+  <rect width="32" height="32" rx="8" fill="#007a51" />
+  <path
+    d="M9.5 9.5h13a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-5.6l-3.9 3.3V21.5h-3.5a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z"
+    fill="#ffffff"
+  />
+  <circle cx="12.2" cy="15.5" r="1.7" fill="#007a51" />
+  <circle cx="16" cy="15.5" r="1.7" fill="#007a51" />
+  <circle cx="19.8" cy="15.5" r="1.7" fill="#007a51" />
+</svg>

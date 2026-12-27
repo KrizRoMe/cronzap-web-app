@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/*
+ * Los tokens son los de la app móvil (cronzap-mobile-app/src/global.css):
+ * verde de marca #007a51, grises de iOS, radio de 12 px y la tipografía del sistema.
+ */
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-background: #f2f1f6;
+  --color-foreground: #1c1c1e;
+  --color-card: #ffffff;
+  --color-card-foreground: #1c1c1e;
+  --color-primary: #007a51;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #efeff4;
+  --color-secondary-foreground: #1c1c1e;
+  --color-muted: #8e8e93;
+  --color-muted-foreground: #6b6b70;
+  --color-accent: #e9e9ee;
+  --color-accent-foreground: #1c1c1e;
+  --color-destructive: #ff3b30;
+  --color-border: #e3e3e8;
+  --color-ring: #007a51;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@layer components {
+  .chevron {
+    transition-property: transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Una sola entrada animada en la página: el bloque del hero. */
+.hero-enter {
+  animation: hero-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter {
+    animation: none;
+  }
+
+  .chevron {
+    transition: none;
+  }
+}

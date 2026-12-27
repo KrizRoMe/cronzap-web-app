@@ -1,0 +1,57 @@
+---
+import { Picture } from 'astro:assets'
+import mockupAcceso from '../assets/mockups/mockup-auth.jpeg'
+import mockupProgramacion from '../assets/mockups/mockup-schedule.jpeg'
+import mockupAjustes from '../assets/mockups/mockup-settings.jpeg'
+import Section from './Section.astro'
+
+const pantallas = [
+  {
+    image: mockupAcceso,
+    alt: 'Tres pantallas de la app: el inicio de sesión con la mascota, el código de acceso de seis dígitos y la vinculación del número con un código.',
+    title: 'Acceso y vinculación',
+    body: 'Entras con el código que llega a tu correo y después vinculas tu número con un código de 8 caracteres, o con un QR si el código no funciona.',
+  },
+  {
+    image: mockupProgramacion,
+    alt: 'Tres pantallas de la app: la frecuencia del envío, el calendario para elegir el día del mes y la lista de envíos programados con la opción de eliminar.',
+    title: 'Programación y repetición',
+    body: 'Eliges si el mensaje sale una vez o cada mes, qué día concreto, y la app te muestra la fecha del próximo envío antes de confirmarlo.',
+  },
+  {
+    image: mockupAjustes,
+    alt: 'Dos pantallas de ajustes de la app: la cuenta y el estado de la conexión, y la confirmación para cerrar sesión.',
+    title: 'Conexión y ajustes',
+    body: 'Ves el estado de la conexión y el teléfono vinculado, cambias el código de vinculación o desvinculas el dispositivo cuando lo necesites.',
+  },
+]
+---
+
+<Section
+  id="aplicacion"
+  title="La app, en pantalla"
+  lead="Las mismas pantallas que vas a usar, con los textos y los botones reales."
+>
+  <div class="space-y-14 sm:space-y-20">
+    {
+      pantallas.map((pantalla) => (
+        <figure>
+          <Picture
+            src={pantalla.image}
+            alt={pantalla.alt}
+            widths={[640, 1024, 1536, 2048]}
+            sizes="(min-width: 1024px) 1088px, 100vw"
+            formats={['avif', 'webp']}
+            fallbackFormat="jpeg"
+            loading="lazy"
+            class="w-full"
+          />
+          <figcaption class="mt-5 max-w-2xl sm:mt-6">
+            <h3 class="text-lg font-semibold tracking-tight text-foreground">{pantalla.title}</h3>
+            <p class="mt-1.5 leading-7 text-muted-foreground">{pantalla.body}</p>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</Section>

@@ -1,0 +1,23 @@
+---
+import { steps } from '../config/site'
+import Section from './Section.astro'
+---
+
+<Section
+  id="como-funciona"
+  title="Cómo funciona"
+  lead="Tres pasos y ya no dependes de acordarte de mandar el mensaje."
+>
+  <ol class="grid gap-x-10 gap-y-9 sm:grid-cols-3">
+    {
+      steps.map((step, index) => (
+        <li class="border-t border-border pt-5">
+          <h3 class="text-lg font-semibold tracking-tight text-foreground">
+            <span class="text-primary">{index + 1}.</span> {step.title}
+          </h3>
+          <p class="mt-2 max-w-[42ch] leading-7 text-muted-foreground">{step.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

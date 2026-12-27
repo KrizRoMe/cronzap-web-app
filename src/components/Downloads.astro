@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets'
+import icon from '../assets/icon.png'
+import { downloads } from '../config/site'
+import Section from './Section.astro'
+---
+
+<Section
+  id="descargas"
+  title="Descarga la app"
+  lead="Las dos versiones están en preparación. Cuando se publiquen, estos botones abrirán la ficha de cada tienda."
+>
+  <div class="grid gap-6 sm:grid-cols-2">
+    {
+      downloads.map((descarga) => (
+        <div class="flex flex-col gap-5 rounded-xl border border-border bg-card p-6 sm:p-7">
+          <div class="flex items-center gap-3">
+            <Image src={icon} alt="" width={44} height={44} class="size-11 rounded-xl" />
+            <div>
+              <h3 class="text-base font-semibold text-foreground">Cronzap para {descarga.name}</h3>
+              <p class="text-sm text-muted-foreground">{descarga.note}</p>
+            </div>
+          </div>
+
+          {descarga.href ? (
+            <a
+              href={descarga.href}
+              class="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Descargar para {descarga.name}
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              class="inline-flex min-h-12 w-full cursor-not-allowed items-center justify-center rounded-lg bg-secondary px-5 text-base font-semibold text-muted-foreground"
+            >
+              Próximamente en {descarga.name}
+            </button>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</Section>

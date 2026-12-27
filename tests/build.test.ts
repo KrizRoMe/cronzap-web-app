@@ -1,0 +1,99 @@
+import { beforeAll, describe, expect, test } from 'bun:test'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+
+const distDir = path.join(import.meta.dir, '..', 'dist')
+const base = '/cronzap-web-app/'
+
+let html = ''
+
+beforeAll(async () => {
+  html = await readFile(path.join(distDir, 'index.html'), 'utf8')
+})
+
+function valores(atributo: string): string[] {
+  return [...html.matchAll(new RegExp(`${atributo}="([^"]*)"`, 'g'))].map((match) => match[1])
+}
+
+describe('la landing construida', () => {
+  test('tiene las siete secciones con su título', () => {
+    const secciones = [
+      { id: 'inicio', titulo: 'Programa el mensaje. Cronzap lo envía a tiempo.' },
+      { id: 'caracteristicas', titulo: 'Lo que hace Cronzap por ti' },
+      { id: 'como-funciona', titulo: 'Cómo funciona' },
+      { id: 'aplicacion', titulo: 'La app, en pantalla' },
+      { id: 'descargas', titulo: 'Descarga la app' },
+      { id: 'preguntas', titulo: 'Preguntas frecuentes' },
+      { id: 'pie', titulo: null },
+    ]
+
+    const encabezados = [...html.matchAll(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/g)].map((match) =>
+      match[1]
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    )
+
+    for (const seccion of secciones) {
+      expect(html).toContain(`id="${seccion.id}"`)
+
+      if (seccion.titulo) {
+        expect(encabezados).toContain(seccion.titulo)
+      }
+    }
+
+    expect(html).toContain('<footer')
+  })
+
+  test('tiene exactamente un h1', () => {
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
+  })
+
+  test('declara los metadatos de Open Graph y Twitter', () => {
+    for (const propiedad of ['og:title', 'og:description', 'og:url', 'og:image', 'og:type']) {
+      expect(html).toContain(`property="${propiedad}"`)
+    }
+
+    expect(html).toContain('property="og:image:width" content="1200"')
+    expect(html).toContain('property="og:image:height" content="630"')
+    expect(html).toContain('name="twitter:card" content="summary_large_image"')
+    expect(html).toContain('name="twitter:image"')
+  })
+
+  test('declara el idioma, la URL canónica y el viewport', () => {
+    expect(html).toContain('<html lang="es">')
+    expect(html).toContain(`rel="canonical" href="https://krizrome.github.io${base}"`)
+    expect(html).toContain('name="viewport" content="width=device-width, initial-scale=1"')
+    expect(html).toContain('name="theme-color" content="#007a51"')
+  })
+
+  test('no usa enlaces vacíos en los CTA de descarga', () => {
+    expect(html).not.toContain('href="#"')
+    expect(html).not.toContain('href=""')
+    expect(html).toContain('Próximamente en Android')
+    expect(html).toContain('Próximamente en iOS')
+  })
+
+  test('sirve todos los assets bajo la ruta base', () => {
+    const locales = [...valores('src'), ...valores('href')].filter(
+      (url) => !url.startsWith('#') && !url.startsWith('http') && !url.startsWith('mailto:'),
+    )
+
+    for (const url of locales) {
+      expect(url.startsWith(base)).toBe(true)
+    }
+
+    for (const srcset of valores('srcset')) {
+      for (const candidate of srcset.split(',')) {
+        const url = candidate.trim().split(' ')[0]
+        expect(url.startsWith(base)).toBe(true)
+      }
+    }
+  })
+
+  test('no carga scripts ni hojas de estilo sin la ruta base', () => {
+    for (const src of valores('src')) {
+      expect(src.startsWith(base)).toBe(true)
+    }
+  })
+})

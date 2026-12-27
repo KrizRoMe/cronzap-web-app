@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets'
+import icon from '../assets/icon.png'
+import { nav, site } from '../config/site'
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-background">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+    <a
+      href="#inicio"
+      class="flex min-w-0 items-center gap-2.5 rounded-md text-foreground"
+      aria-label={`${site.name}, inicio`}
+    >
+      <Image src={icon} alt="" width={30} height={30} loading="eager" class="size-8 rounded-[10px]" />
+      <span class="text-base font-bold tracking-tight">{site.name}</span>
+    </a>
+
+    <nav aria-label="Secciones de la página" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a
+      href="#descargas"
+      class="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+    >
+      Descargas
+    </a>
+  </div>
+</header>
