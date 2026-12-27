@@ -1,10 +1,14 @@
 # cronzap-web-app
 
-Landing page oficial de Cronzap: un sitio estático que explica la app y lleva a las
-descargas. Se publica en GitHub Pages desde este repositorio.
+Landing page oficial de Cronzap: un sitio estático de una sola página que explica la app y
+lleva a las descargas. Se publica en GitHub Pages desde este repositorio.
 
 La identidad visual (verde `#007a51`, grises de iOS, radio de 12 px, tipografía del sistema)
 viene de la app móvil: `../cronzap-mobile-app/src/global.css`.
+
+La página es corta a propósito: cabecera con la marca, un hero con la propuesta de valor, la
+captura de la app y los CTA de descarga, un bloque con los tres pasos de cómo funciona y un pie
+mínimo.
 
 ## Stack
 
@@ -31,11 +35,11 @@ viene de la app móvil: `../cronzap-mobile-app/src/global.css`.
 
 ```text
 src/
-├── assets/            # icono de la app, mascota y capturas de pantalla
-├── components/        # una sección por componente, más Header, Footer y Section
-├── config/site.ts     # textos, navegación y enlaces de descarga
+├── assets/            # icono de la app, mascota y captura de pantalla del hero
+├── components/        # Header, Hero (con los CTA), HowItWorks y Footer
+├── config/site.ts     # textos y enlaces de descarga
 ├── layouts/           # BaseLayout: <head>, SEO, Open Graph y Twitter
-├── pages/index.astro  # las siete secciones, en orden
+├── pages/index.astro  # el hero y el bloque de los tres pasos
 ├── scripts/           # generador de los PNG de public/
 └── styles/global.css  # tokens de Tailwind v4 (los de la app móvil)
 tests/build.test.ts    # comprueba el HTML construido
@@ -48,8 +52,8 @@ Los CTA de descarga viven todos en `src/config/site.ts`:
 
 ```ts
 export const downloads = [
-  { id: 'android', name: 'Android', href: null, note: '...' },
-  { id: 'ios', name: 'iOS', href: null, note: '...' },
+  { id: 'android', name: 'Android', href: null },
+  { id: 'ios', name: 'iOS', href: null },
 ]
 ```
 

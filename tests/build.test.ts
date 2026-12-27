@@ -16,14 +16,10 @@ function valores(atributo: string): string[] {
 }
 
 describe('la landing construida', () => {
-  test('tiene las siete secciones con su título', () => {
+  test('tiene las tres secciones que quedan, con su título', () => {
     const secciones = [
       { id: 'inicio', titulo: 'Programa el mensaje. Cronzap lo envía a tiempo.' },
-      { id: 'caracteristicas', titulo: 'Lo que hace Cronzap por ti' },
       { id: 'como-funciona', titulo: 'Cómo funciona' },
-      { id: 'aplicacion', titulo: 'La app, en pantalla' },
-      { id: 'descargas', titulo: 'Descarga la app' },
-      { id: 'preguntas', titulo: 'Preguntas frecuentes' },
       { id: 'pie', titulo: null },
     ]
 
@@ -43,6 +39,14 @@ describe('la landing construida', () => {
     }
 
     expect(html).toContain('<footer')
+  })
+
+  test('ya no trae las secciones que se quitaron', () => {
+    for (const id of ['caracteristicas', 'aplicacion', 'descargas', 'preguntas']) {
+      expect(html).not.toContain(`id="${id}"`)
+    }
+
+    expect(html).not.toContain('<details')
   })
 
   test('tiene exactamente un h1', () => {
@@ -72,6 +76,7 @@ describe('la landing construida', () => {
     expect(html).not.toContain('href=""')
     expect(html).toContain('Próximamente en Android')
     expect(html).toContain('Próximamente en iOS')
+    expect(html).toContain('disabled')
   })
 
   test('sirve todos los assets bajo la ruta base', () => {

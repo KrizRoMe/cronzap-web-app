@@ -1,9 +1,10 @@
 ---
 import { Picture } from 'astro:assets'
 import mockupMensajes from '../assets/mockups/mockup-messages.jpeg'
+import { downloads } from '../config/site'
 ---
 
-<section id="inicio" class="pt-12 pb-10 sm:pt-20 sm:pb-14">
+<section id="inicio" class="pt-12 pb-10 sm:pt-16 sm:pb-12">
   <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
     <div class="hero-enter lg:col-span-6">
       <h1
@@ -11,26 +12,36 @@ import mockupMensajes from '../assets/mockups/mockup-messages.jpeg'
       >
         Programa el mensaje. <span class="block">Cronzap lo envía a tiempo.</span>
       </h1>
-      <p class="mt-6 max-w-[46ch] text-lg leading-8 text-muted-foreground">
-        Cronzap es la app para programar y automatizar el envío de mensajes de WhatsApp. Escribes
-        el mensaje, eliges a quién y cuándo, y Cronzap se encarga del envío.
+      <p class="mt-5 max-w-[46ch] text-lg leading-8 text-muted-foreground">
+        Cronzap es la app para programar y automatizar el envío de mensajes de WhatsApp: escribes el
+        mensaje, eliges a quién y cuándo, y Cronzap se encarga del envío.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href="#como-funciona"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-        >
-          Ver cómo funciona
-        </a>
-        <a
-          href="#aplicacion"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-5 text-base font-semibold text-foreground transition-colors hover:bg-accent"
-        >
-          Ver la aplicación
-        </a>
+        {
+          downloads.map((descarga) =>
+            descarga.href ? (
+              <a
+                href={descarga.href}
+                class="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Descargar para {descarga.name}
+              </a>
+            ) : (
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                class="inline-flex min-h-12 cursor-not-allowed items-center justify-center rounded-lg border border-border bg-card px-5 text-base font-semibold text-muted-foreground"
+              >
+                Próximamente en {descarga.name}
+              </button>
+            ),
+          )
+        }
       </div>
-      <p class="mt-6 text-sm text-muted-foreground">
-        Próximamente para Android e iOS.
+      <p class="mt-4 max-w-[52ch] text-sm leading-6 text-muted-foreground">
+        Las dos versiones están en preparación; cuando se publiquen, estos botones abrirán la
+        tienda.
       </p>
     </div>
 
