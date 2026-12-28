@@ -29,3 +29,4 @@ Source of truth for the product: the mobile app in `../cronzap-mobile-app` and i
 - L3 Copy language: Spanish (same as the mobile app).
 - L4 GitHub Free plan rejected Pages on a private repo (HTTP 422); the user chose to make the repo public. Live at https://krizrome.github.io/cronzap-web-app/.
 - L5 User (verbatim): "y la landing page, mas corta porfavor, usa las skills de impeccable porfavor, quiero que sea solo de una pagina la landing page nada mas"
+- L6 iOS distribution: PWA at https://app.whareminder.com (no App Store/TestFlight); the iOS CTA links to it with an "Añadir a pantalla de inicio" hint.

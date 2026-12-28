@@ -46,20 +46,27 @@ tests/build.test.ts    # comprueba el HTML construido
 public/                # favicon, Open Graph, robots.txt
 ```
 
-## Publicar en las tiendas
+## Descargas y tiendas
 
 Los CTA de descarga viven todos en `src/config/site.ts`:
 
 ```ts
 export const downloads = [
-  { id: 'android', name: 'Android', href: null },
-  { id: 'ios', name: 'iOS', href: null },
+  {
+    id: 'ios',
+    label: 'Usar en iPhone',
+    href: 'https://app.whareminder.com',
+    hint: 'Ábrela en Safari y toca Compartir → Añadir a pantalla de inicio.',
+  },
+  { id: 'android', label: 'Próximamente en Android', href: null, hint: null },
 ]
 ```
 
-Mientras `href` sea `null` el botón aparece deshabilitado ("Próximamente en Android"), sin
-enlace. Cuando exista la URL de Google Play o de la App Store, se pone en `href` y el mismo
-componente lo dibuja como enlace, sin tocar el HTML.
+- **iPhone**: la app es una PWA servida en <https://app.whareminder.com>. En Safari, Compartir →
+  Añadir a pantalla de inicio la instala como una app.
+- **Android**: todavía no hay APK, así que el botón aparece deshabilitado ("Próximamente en
+  Android"), sin enlace. Cuando exista el APK, se pone su URL en `href` y el mismo componente lo
+  dibuja como enlace, sin tocar el HTML.
 
 ## Despliegue
 

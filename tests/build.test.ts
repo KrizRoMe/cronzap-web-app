@@ -74,9 +74,28 @@ describe('la landing construida', () => {
   test('no usa enlaces vacíos en los CTA de descarga', () => {
     expect(html).not.toContain('href="#"')
     expect(html).not.toContain('href=""')
-    expect(html).toContain('Próximamente en Android')
-    expect(html).toContain('Próximamente en iOS')
-    expect(html).toContain('disabled')
+  })
+
+  test('el CTA de iOS es un enlace a la PWA', () => {
+    const enlace = html.match(/<a[^>]*href="https:\/\/app\.whareminder\.com"[^>]*>([\s\S]*?)<\/a>/)
+
+    expect(enlace).not.toBeNull()
+    expect(enlace?.[1]).toContain('Usar en iPhone')
+  })
+
+  test('el CTA de Android sigue deshabilitado y sin enlace', () => {
+    const boton = html.match(/<button[^>]*disabled[^>]*>[\s\S]*?<\/button>/)
+
+    expect(boton).not.toBeNull()
+    expect(boton?.[0]).not.toContain('href')
+    expect(boton?.[0]).toContain('Próximamente en Android')
+  })
+
+  test('explica cómo instalar la PWA en iPhone, solo junto a su CTA', () => {
+    const hint = 'Ábrela en Safari y toca Compartir → Añadir a pantalla de inicio.'
+
+    expect(html).toContain(hint)
+    expect(html.split(hint)).toHaveLength(2)
   })
 
   test('sirve todos los assets bajo la ruta base', () => {

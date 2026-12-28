@@ -17,18 +17,21 @@ export const site = {
 
 /**
  * Estado de las descargas. `href: null` significa que todavía no hay una versión
- * publicada: el CTA se dibuja deshabilitado y sin enlace.
+ * publicada: el CTA se dibuja deshabilitado y sin enlace. `label` es el texto del
+ * CTA y `hint` la línea de ayuda que se muestra solo junto a ese botón.
  */
 export const downloads = [
   {
-    id: 'android',
-    name: 'Android',
-    href: null as string | null,
+    id: 'ios',
+    label: 'Usar en iPhone',
+    href: 'https://app.whareminder.com' as string | null,
+    hint: 'Ábrela en Safari y toca Compartir → Añadir a pantalla de inicio.' as string | null,
   },
   {
-    id: 'ios',
-    name: 'iOS',
+    id: 'android',
+    label: 'Próximamente en Android',
     href: null as string | null,
+    hint: null as string | null,
   },
 ] as const
 

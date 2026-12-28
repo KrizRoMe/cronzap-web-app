@@ -16,33 +16,34 @@ import { downloads } from '../config/site'
         Cronzap es la app para programar y automatizar el envío de mensajes de WhatsApp: escribes el
         mensaje, eliges a quién y cuándo, y Cronzap se encarga del envío.
       </p>
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <div class="mt-8 flex flex-wrap items-start gap-3">
         {
-          downloads.map((descarga) =>
-            descarga.href ? (
-              <a
-                href={descarga.href}
-                class="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                Descargar para {descarga.name}
-              </a>
-            ) : (
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                class="inline-flex min-h-12 cursor-not-allowed items-center justify-center rounded-lg border border-border bg-card px-5 text-base font-semibold text-muted-foreground"
-              >
-                Próximamente en {descarga.name}
-              </button>
-            ),
-          )
+          downloads.map((descarga) => (
+            <div class="flex flex-col items-start gap-2">
+              {descarga.href ? (
+                <a
+                  href={descarga.href}
+                  class="inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+                >
+                  {descarga.label}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  class="inline-flex min-h-12 cursor-not-allowed items-center justify-center rounded-lg border border-border bg-card px-5 text-base font-semibold text-muted-foreground"
+                >
+                  {descarga.label}
+                </button>
+              )}
+              {descarga.hint && (
+                <p class="max-w-[32ch] text-sm leading-6 text-muted-foreground">{descarga.hint}</p>
+              )}
+            </div>
+          ))
         }
       </div>
-      <p class="mt-4 max-w-[52ch] text-sm leading-6 text-muted-foreground">
-        Las dos versiones están en preparación; cuando se publiquen, estos botones abrirán la
-        tienda.
-      </p>
     </div>
 
     <div class="lg:col-span-6">
